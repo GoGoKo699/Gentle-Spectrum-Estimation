@@ -1,0 +1,9 @@
+{
+  "squared_norm": 85.870812803,
+  "pointer_added_risk": 2.108505136,
+  "pointer_fidelity": 0.173078617,
+  "pointer_probability": 0.474269653,
+  "fidelity_at_unit_added_risk": 0.082085936,
+  "gaussian_time_sharing_at_unit_added_risk": 0.07436128,
+  "relative_gain": 0.103880077
+}

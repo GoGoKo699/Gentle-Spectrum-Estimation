@@ -6,7 +6,7 @@ The difference becomes a design question when the spectrum is unknown. How shoul
 
 ## Experiment
 
-Write $`m=d+1`$ for the number of levels. The source supplies $`N`$ copies of the same state
+Write $`m=d+1\ge 2`$ for the number of levels. The source supplies $`N`$ copies of the same state
 
 ```math
 \rho=U\,\mathrm{diag}(p)\,U^\dagger .
@@ -32,7 +32,7 @@ The fidelity is the probability of passing a test against the original purificat
 
 ## The sharp tradeoff
 
-For fixed $`b\ge0`$, maximize the limiting worst-case fidelity over sequences with $`\limsup R_N\le d+b`$. The result bounds even the upper limit of fidelity, and one sequence achieves a limit. No sequence can have limiting upper risk below $`d`$.
+For fixed $`b\ge0`$, maximize the limiting worst-case fidelity over sequences with $`\limsup R_N\le d+b`$. The result bounds even the upper limit of fidelity, and one sequence achieves a limit. Here and below an optimal sequence satisfies the risk constraint and $`F_N\to F_d(b)`$. No sequence can have limiting upper risk below $`d`$.
 
 Let $`T`$ convolve with the centered Gaussian of covariance $`2I_d`$ on real Euclidean space. Let $`w_s`$ multiply by $`(s+|z|^2)^{-1/2}`$ and write $`k_s`$ for the operator norm of $`w_s T w_s`$ on square-integrable functions.
 
