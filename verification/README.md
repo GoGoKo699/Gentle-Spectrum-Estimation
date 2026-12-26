@@ -6,7 +6,7 @@ From the repository root, run this command with Python 3.11 or later. It uses on
 python3 verification/run_all.py
 ```
 
-The [runner](run_all.py) executes both calculations, compares their results with the saved values rounded to nine decimal places and prints one `PASS` line. Any failed test exits with a nonzero status. The numerical comparisons below use unrounded quantities.
+The [runner](run_all.py) executes four scripts, compares their results with the saved values rounded to nine decimal places and prints one `PASS` line. Any failed test exits with a nonzero status. The numerical comparisons below use unrounded quantities.
 
 ## The same classical report can conceal different disturbance
 
@@ -36,4 +36,27 @@ At unit added risk, the detector uses this normalized pointer with probability a
 
 [Expected pointer results](expected/verify_pointer.json)
 
-These checks test examples, normalization and constants. The quadrature is a numerical cross-check. The minimax upper bound, the Gaussian optimization and the dimension threshold require the analytical arguments linked from the [project overview](../README.md).
+## Returning the first block immediately
+
+[verify_memory.py](verify_memory.py) checks the [classical memory bound and causal Gaussian pointer](../science/return.md) at extra risk $`b=1/32`$. The classical ceiling is $`C_1(b)\le g(1/33)^2\simeq 0.145761831`$. The script compares the complementary error function formula for $`g(v)^2`$ with its integral against $`-J''(t)`$ at $`v=1/66,1/33,2/33`$. Substituting $`u=(1+2t)^{-1/2}`$ puts the integral on the unit interval. Simpson quadrature uses 2,048 subintervals and absolute tolerance `1e-10`.
+
+The pointer check takes two independent Gaussian shifts of variance $`1/2`$ and a Gaussian pointer of position variance $`1/32`$. Each input law is sampled on the interval from −6 to 6 and normalized. The output grid expands after each shift to avoid wraparound. Measuring position at the cut preserves its probabilities. The script compares the report laws entry by entry, once by adding the shifts first and once by propagating the intermediate position distribution.
+
+| Grid spacing | Risk in either experiment | Coherent fidelity | Fidelity after measuring position at the cut |
+| ---: | ---: | ---: | ---: |
+| 0.04 | 1.03125 | 0.242535625 | 0.005319230 |
+| 0.02 | 1.03125 | 0.242535625 | 0.002659615 |
+
+The coherent calculation sums contributions from all intermediate positions before squaring. A measurement leaves a separate record for each position, so the dephased calculation squares the contributions separately. Its fidelity factors into the squared norm of the first mean amplitude and the sum of squared second-shift probabilities. In the fine-grid Gaussian limit the first factor approaches $`1/3`$ and the second divided by the grid spacing approaches $`1/\sqrt{2\pi}`$. The script checks the scaled product, the coherent value $`1/\sqrt{17}`$ and the common risk to absolute tolerance `1e-10`. This negative control tests a particular measurement at the cut. The classical ceiling applies to every classical strategy.
+
+[Expected memory results](expected/verify_memory.json)
+
+## The collective qubit optimum
+
+[verify_frontier.py](verify_frontier.py) estimates $`C_\infty(1/32)`$ using the [one-dimensional spectral formula](../science/frontier.md). The substitution $`x=\sqrt{s}\tan\theta`$ cancels the operator weights against the square roots of the Jacobians. The script discretizes the angle interval from $`-\pi/2`$ to $`\pi/2`$ at 256 and 512 midpoints. Even symmetry reduces each matrix to half the grid.
+
+Power iteration finds the top eigenpair. A secant search adjusts $`s`$ until the contact budget equals $`1/32`$. Both the eigenvector residual norm and the absolute budget error must fall below `1e-13`. The two grids agree within `1e-9` on the contact parameter **0.041700255** and collective fidelity **0.271751055**. Grid agreement is a numerical check. It gives no rigorous error bound for the continuum value.
+
+[Expected frontier results](expected/verify_frontier.json)
+
+These checks test examples, normalization and constants. The minimax bounds, the Gaussian optimization and the dimension threshold require the analytical arguments linked from the [project overview](../README.md).

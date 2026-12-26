@@ -67,3 +67,7 @@ Use the same gentle detector with probability $`b/b_c`$ throughout this interval
 6. [A six-level experiment](benchmark.md) separates a coherent pointer from classical randomization over Gaussian pointers.
 
 [Project overview](../README.md) · [Literature and attribution](../references/RELATED_WORK.md)
+
+## Sequential return
+
+For qubits with a larger eigenvalue between 0.6 and 0.8, [returning the first half immediately](return.md) gives the same frontier with growing coherent memory. A fixed number of levels leaves a strict gap at every fixed positive excess budget.

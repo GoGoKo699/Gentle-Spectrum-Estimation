@@ -4,6 +4,21 @@
 
 Two detectors can give the same answers and return the same density matrix. An untouched reference can still tell them apart. For [two qubits](science/readout.md), coupling a noisy pointer directly to the symmetric and antisymmetric sectors gives entanglement fidelity **0.86728**. Reading the sectors exactly and blurring the answer afterward gives **0.66820**.
 
+## When the first half must go back
+
+One pointer can interact with two batches of qubits in succession. The detector returns the first batch before the second arrives. [Schur Sampling Memory](https://github.com/GoGoKo699/Schur-Sampling-Memory/blob/main/science/return.md) shows why **every fixed memory dimension loses fidelity**, even with unlimited classical storage. Any number of coherent levels tending to infinity suffices to attain the collective optimum.
+
+For a larger eigenvalue between 0.6 and 0.8 and scaled error at most $`33/32+o(1)`$, the [two-block analysis](science/return.md) compares the limiting joint purification scores.
+
+| What survives between batches | Fidelity |
+| --- | ---: |
+| Classical records alone | At most 0.145762 |
+| [Ten coherent levels](https://github.com/GoGoKo699/Schur-Sampling-Memory/blob/main/science/pointer.md) and classical records | Above 0.197283 for the given construction |
+| A single coherent Gaussian pointer | $`1/\sqrt{17}\approx0.242536`$ |
+| The optimal pointer | 0.271751 (numerical estimate) |
+
+The two-block result counts memory levels. The transition below counts levels of each input system.
+
 ## A change at six levels
 
 With six or more levels, the best fidelity grows **exactly linearly** over an interval of extra error above the statistical minimum. One can use the same gentle detector throughout that interval, changing only the probability of using it instead of a sharp readout. With fewer levels, the optimal curve bends immediately.
@@ -52,7 +67,7 @@ Run the [verification suite](verification/README.md) from the repository root wi
 python3 verification/run_all.py
 ```
 
-The checks propagate a purification, enumerate qubit spin sectors and compare analytic pointer integrals with radial quadrature. The asymptotic law rests on the proofs. The model counts input copies and permits arbitrary collective operations. The result does not bound gate complexity, cover shrinking spectral gaps or guarantee high fidelity on every outcome.
+The checks propagate a purification, enumerate qubit spin sectors, compare analytic pointer integrals with radial quadrature and test the two-block scores. The asymptotic law rests on the proofs. The model counts input copies and permits arbitrary collective operations. The result does not bound gate complexity, cover shrinking spectral gaps or guarantee high fidelity on every outcome.
 
 ## Purpose and contact
 
