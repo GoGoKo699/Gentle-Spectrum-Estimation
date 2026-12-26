@@ -1,0 +1,7 @@
+{
+  "classical_fidelity_ceiling": 0.145761831,
+  "gaussian_risk": 1.03125,
+  "gaussian_fidelity": 0.242535625,
+  "dephased_fidelity_step_0.04": 0.00531923,
+  "dephased_fidelity_step_0.02": 0.002659615
+}

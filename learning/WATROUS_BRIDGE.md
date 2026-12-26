@@ -2,11 +2,11 @@
 
 [Milestones](MILESTONES.md) · [Scientific account](../science/model.md) · [Worked comparison](../science/benchmark.md)
 
-Use John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), Cambridge University Press, 2018. Two short passages in the [author’s manuscript](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf) give the starting tools. The book supplies channel fidelity and collective symmetry. The passages below explain where statistics and operator analysis enter beyond those tools.
+Use John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), Cambridge University Press, 2018. The [author’s manuscript](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf) supplies three tools here. Theorem 2.22 turns completely positive maps into Kraus operators. Definition 3.30 and Propositions 3.31–3.32 give the reference test. Sections 7.1–7.2 explain the symmetries behind the diagram measurement. The passages below explain where statistics and operator analysis enter beyond those tools.
 
 ## The return test
 
-**For M01–M04, M10–M14.** Start with Definition 3.30 and Propositions 3.31–3.32, especially equation (3.199), printed page 160. Use the normalized input $`\sigma`$ in place of the book’s positive operator and take the map to be the full returned channel. This project squares Watrous’s mapping fidelity.
+**For M01–M04, M10–M14.** Apply Theorem 2.22 to the operation associated with each report. One report may have several Kraus operators. Put the report and the hidden index together into a single label $`j`$ and call the corresponding operator $`K_j`$. Now use Definition 3.30 and Propositions 3.31–3.32, especially equation (3.199), printed page 160. Use the normalized input $`\sigma`$ in place of the book’s positive operator and take the map to be the full returned channel. This project squares Watrous’s mapping fidelity.
 
 To see the convention, diagonalize the sample state. Pair each eigenvector with an orthonormal reference label and use the square root of its eigenvalue as the amplitude. Applying one Kraus operator to the sample and contracting against the initial vector gives its trace against the sample state. Different Kraus labels are summed as probabilities. The resulting test has success probability
 
@@ -14,7 +14,7 @@ To see the convention, diagonalize the sample state. Pair each eigenvector with 
  F_{\mathrm e}=\sum_j|\mathrm{Tr}(\sigma K_j)|^2 .
 ```
 
-An identity channel passes with certainty. A sharp measurement of a fair classical bit entangled with its reference passes half the time even though it returns the same local density matrix. The two possible reference labels distinguish the two amplitudes that used to add coherently. The [two-copy calculation](../science/readout.md) replaces fair weights by 0.79 and 0.21.
+An identity channel passes with certainty. A sharp basis measurement on one half of a maximally entangled qubit pair passes half the time even though it returns the same local density matrix. The two possible apparatus records separate the amplitudes that used to add coherently. The [two-copy calculation](../science/readout.md) replaces fair weights by 0.79 and 0.21.
 
 Imagine allowing the two sectors to write unit pointer vectors with inner product $`u`$, with real nonnegative entries. If their probabilities are $`p`$ and $`1-p`$, expansion gives
 
@@ -59,6 +59,30 @@ The first governs the initial slope. The second governs whether a particular gen
 
 ## Bringing the pieces together
 
-**For M27–M30.** At six levels the critical pointer has a fixed positive error cost. To spend only half that cost, choose the pointer on half the runs and give a sharp report on the others. This is a physical implementation of the straight segment. The limiting law alone does not identify the circuit.
+**For M27–M28.** At six levels the critical pointer has a fixed positive error cost. To spend only half that cost, choose the pointer on half the runs and give a sharp report on the others. This is a physical implementation of the straight segment. The limiting law alone does not identify the circuit.
 
 Next compare this randomization with the [three-width example](../science/benchmark.md). There, three Gaussian amplitudes are added inside one gentle branch. Their cross terms contribute to both normalization and survival. A classical choice of a width loses these terms. The [independent integrations](../verification/README.md) check the numerical difference. The analytical bound comes from the operator argument, which covers instruments beyond these examples.
+
+## Returning half the sample early
+
+**For M29–M30.** Suppose a source lends us two equal batches of qubits with a common unknown basis and larger eigenvalue $`p\in[0.6,0.8]`$. We must hand back the first batch before seeing the second. We can keep a classical record and a quantum memory of $`D`$ levels, with no shared entanglement. The outside observer tests one purification of both batches after all records are ignored.
+
+Let $`X_i`$ be the [rescaled first row](../science/return.md) of batch $`i`$. Each contributes half the signal and asymptotic variance $`1/2`$. Use the first as a control to move a pointer, erase the first row computation and return that batch. Repeat with the second. If the pointer starts with wavefunction $`\psi`$, the amplitude to read position $`Y`$ is
+
+```math
+ \psi(Y-X_1-X_2).
+```
+
+For example, two control values that differ by one unit give the same final wavefunction in either order. If we keep a sharp record of the first control, those two histories become distinguishable. Discarding that record at the end still removes their cross term. This is the two-sector calculation from M04 with arrival times added.
+
+The [classical bound](../science/return.md) must cover every strategy using a classical record alone. Fix the spectrum and a basis. On a fully specified branch the two likelihoods multiply, so the latent counts remain conditionally independent. Their conditional variances control both the information in the record and its overlap with the original state. Conditioning only on a final sum would make the second count fall by one whenever the first rose by one. The proof needs the full branch.
+
+At excess risk $`b=1/32`$, the sampling floor of one gives a total budget of $`33/32`$. The best limiting fidelity with a purely classical record is at most $`0.145762`$. A [ten-level pointer](https://github.com/GoGoKo699/Schur-Sampling-Memory/blob/main/science/pointer.md) gives more than $`\pi/16`$. For an ideal continuous pointer with Gaussian position variance $`b`$, averaging the overlap over the difference of two independent sums gives
+
+```math
+ \sqrt{\frac{2b}{1+2b}}=\frac{1}{\sqrt{17}} .
+```
+
+That value is a benchmark. The [optimal qubit pointer](../science/frontier.md) comes from the positive eigenfunction at the contact budget. Its score is $`C_\infty(b)=F_1(b)`$, where the subscript in $`F_1`$ counts one free eigenvalue. In $`C_D`$ the subscript counts coherent memory levels.
+
+Why can a long classical record never close the gap for fixed $`D`$? In a single branch only $`D`$ amplitudes pass from the first control to the second. The best pointer depends on their sum, so varying the first control translates a whole function of the second. Distinct translates of this nonzero square-integrable function are linearly independent. The [memory proof](https://github.com/GoGoKo699/Schur-Sampling-Memory/blob/main/science/return.md) uses compactness to turn that mismatch into a strict fidelity gap for every fixed $`D`$ and $`b\gt0`$. The [finite construction](https://github.com/GoGoKo699/Schur-Sampling-Memory/blob/main/science/pointer.md) closes the gap for any allowance tending to infinity, however slowly. This conclusion concerns two equal batches returned in sequence. The six-level threshold concerns the dimension of the source in a collective experiment.
