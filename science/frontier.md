@@ -35,7 +35,7 @@ Apply the norm bound to $`a/w_s`$. For every allowed law,
  \le k_s(s+b).
 ```
 
-Write $`h_s=w_su_s`$, $`A_s=\|h_s\|_2^2`$ and $`b_s=1/A_s-s`$. The last number is positive since $`\int(s+|z|^2)h_s^2=1`$. The density $`h_s^2/A_s`$ attains both inequalities at $`b=b_s`$. It is the only maximizing law there. The second inequality forces full mass in the density and full use of the budget, and the first fixes its square root by simplicity.
+Write $`h_s=w_s u_s`$, $`A_s=\|h_s\|_2^2`$ and $`b_s=1/A_s-s`$. The last number is positive since $`\int(s+|z|^2)h_s^2=1`$. The density $`h_s^2/A_s`$ attains both inequalities at $`b=b_s`$. It is the only maximizing law there. The second inequality forces full mass in the density and full use of the budget, and the first fixes its square root by simplicity.
 
 ## Which budgets do the lines touch?
 
