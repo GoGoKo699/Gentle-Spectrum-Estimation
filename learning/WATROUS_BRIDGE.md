@@ -80,7 +80,7 @@ The [classical bound](../science/return.md) must cover every strategy using a cl
 At excess risk $`b=1/32`$, the sampling floor of one gives a total budget of $`33/32`$. The best limiting fidelity with a purely classical record is at most $`0.145762`$. A [ten-level pointer](https://github.com/GoGoKo699/Schur-Sampling-Memory/blob/main/science/pointer.md) gives more than $`\pi/16`$. For an ideal continuous pointer with Gaussian position variance $`b`$, averaging the overlap over the difference of two independent sums gives
 
 ```math
- \sqrt{\frac{2b}{1+2b}}=\frac{1}{\sqrt{17}} .
+ \frac{\sqrt{2b}}{\sqrt{1+2b}}=\frac{1}{\sqrt{17}} .
 ```
 
 That value is a benchmark. The [optimal qubit pointer](../science/frontier.md) comes from the positive eigenfunction at the contact budget. Its score is $`C_\infty(b)=F_1(b)`$, where the subscript in $`F_1`$ counts one free eigenvalue. In $`C_D`$ the subscript counts coherent memory levels.

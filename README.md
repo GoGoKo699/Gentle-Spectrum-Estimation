@@ -15,7 +15,7 @@ For a larger eigenvalue between 0.6 and 0.8 and scaled error at most $`33/32+o(1
 | Classical records alone | At most 0.145762 |
 | [Ten coherent levels](https://github.com/GoGoKo699/Schur-Sampling-Memory/blob/main/science/pointer.md) and classical records | Above 0.197283 for the given construction |
 | A single coherent Gaussian pointer | $`1/\sqrt{17}\approx0.242536`$ |
-| The optimal pointer | Approximately 0.271751 numerically |
+| The optimal pointer | 0.271751 (numerical estimate) |
 
 The two-block result counts memory levels. The transition below counts levels of each input system.
 
