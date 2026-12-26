@@ -1,0 +1,14 @@
+{
+  "record": [
+    0.732,
+    0.268
+  ],
+  "coherent_fidelity": 0.86728,
+  "project_first_fidelity": 0.6682,
+  "raw_scaled_risk_at_degeneracy": {
+    "2": 1.5,
+    "10": 2.16640625,
+    "100": 2.700051266,
+    "1000": 2.901049477
+  }
+}

@@ -1,0 +1,24 @@
+# Gentle spectrum estimation
+
+Use README.md for the scientific question. The scientific claims and their proofs are in science/. For the central theorem, read science/model.md before quoting any numerical example.
+
+## Model and vocabulary
+
+N identical copies of one unknown m-level state, m fixed and at least two. The eigenbasis is unknown. Ordered eigenvalues have a positive fixed lower bound on values and adjacent gaps. There are d = m − 1 free parameters. A collective instrument returns all systems and an ordered probability vector. The reference is inaccessible. The worst-case score is entanglement fidelity, a squared overlap for the returned channel after ignoring the record. The worst-case scaled Pearson risk has upper limit at most d + b. The theorem describes the best limiting score for fixed b.
+
+## Follow a question
+
+- Why can equal reports cause unequal damage? science/readout.md starts with two qubits. Its finite Schur reduction uses basis averaging and a Kraus bound.
+- Is sharp Schur sampling sufficient? For classical statistics, the label suffices after symmetrization. For the joint score, preserve coherence until the pointer has been prepared and the control register uncomputed. See science/readout.md and science/attainment.md.
+- Why does the dimension count eigenvalues rather than matrix entries? science/statistics.md derives the signed multinomial formula and Pearson normalization. Its degenerate qubit shows why fixed separation matters.
+- Could singular or adaptive estimators do better? science/converse.md uses growing local windows, conditional report affinities, weak limits and bounded loss truncations. Only the density contributes directly to the overlap.
+- What is optimal? science/frontier.md determines the score from a weighted Gaussian convolution and proves uniqueness of the optimizing noise law. The slope becomes finite at four levels. The linear interval begins at six levels.
+- Must an optimum perform a literal projective measurement? The conclusion is about limiting residual laws after local averaging. See science/attainment.md for a realization, finite label costs and the pointwise counterexample.
+- What does the relative improvement mean? science/benchmark.md fixes six levels and b = 1. The 10.39% compares a concrete achievable score with classical time sharing of additive Gaussian instruments. It is neither a percentage-point gain nor a claimed exact optimum of the witness.
+- What is inherited? references/RELATED_WORK.md and references/references.bib distinguish earlier ingredients and tasks.
+
+## Learning and reproducibility
+
+Start with learning/WATROUS_BRIDGE.md for channel fidelity and the role of the unknown basis. Use learning/MILESTONES.md for M01–M12 on prerequisites and M13–M30 on the argument. Watrous's mapping fidelity must be squared in this convention.
+
+Run python3 verification/run_all.py from the repository root. verification/README.md explains finite tests and tolerances. verification/verify_return.py checks the two-copy and collision examples. verification/verify_pointer.py checks Gaussian integrals using independent radial quadrature. The proofs supply the minimax and uniqueness conclusions.
